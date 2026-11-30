@@ -3,7 +3,7 @@
 (function (root) {
   // ai: what goes on the AI shift. human: what stays with the client's people. {c} = customers.
   const MODULES = {
-    reception: { name: 'AI front desk', ai: 'Answers {c} on WhatsApp, Instagram and your website, takes details and books or orders from your real price list.', human: 'Complaints, special requests and anything the price list does not cover.' },
+    reception: { name: 'AI front desk', ai: 'Answers {c} on WhatsApp, Instagram and your website, takes details and books or orders from your approved information and price list.', human: 'Complaints, special requests and anything the price list does not cover.' },
     social:    { name: 'Social media shift', ai: 'Plans the month, drafts posts and captions, schedules them and drafts replies to comments and messages.', human: 'Approving posts, and replying to anything sensitive.' },
     studio:    { name: 'Video and image studio', ai: 'Makes advert videos, posters and product images for your offers.', human: 'Checking every picture and price is true before it goes out.' },
     website:   { name: 'Website that works', ai: 'A clear, fast website that shows what you offer and turns visits into enquiries.', human: 'Deciding what you offer and keeping prices current.' },
@@ -29,7 +29,13 @@
     { id: 'college',  name: 'College, TVET or university', phrase: 'a college or university', c: 'applicants and students', base: ['learning', 'private', 'training', 'reception'], edu: true, never: 'Final grades, admissions and disciplinary decisions.' },
     { id: 'sacco',    name: 'SACCO or microfinance', phrase: 'a SACCO', c: 'members', base: ['private', 'reception', 'money', 'training'], never: 'Approving or refusing a loan.' },
     { id: 'firm',     name: 'Law, accounting or consulting firm', phrase: 'a professional firm', c: 'clients', base: ['private', 'admin', 'leads', 'training'], never: 'Giving legal, tax or financial advice to a client.' },
-    { id: 'other',    name: 'Another kind of business', phrase: 'another kind of business', c: 'customers', base: ['reception', 'admin', 'social', 'leads'], never: 'Any decision that affects a person without a human check.' },
+    { id: 'corporate', name: 'Large company or group', phrase: 'a large company or group', c: 'customers', base: ['private', 'admin', 'training', 'reception'], never: 'Hiring, firing or disciplinary decisions.' },
+    { id: 'bank',     name: 'Bank or insurer', phrase: 'a bank or insurer', c: 'customers', base: ['private', 'reception', 'admin', 'training'], never: 'Approving or refusing credit, cover or a claim.' },
+    { id: 'industry', name: 'Manufacturer, distributor or logistics', phrase: 'a manufacturing, distribution or logistics company', c: 'trade customers', base: ['admin', 'money', 'private', 'training'], never: 'Safety-critical decisions about people, machines or vehicles.' },
+    { id: 'hospital', name: 'Hospital or health network', phrase: 'a hospital or health network', c: 'patients', base: ['private', 'reception', 'admin', 'training'], never: 'Diagnosis, triage or treatment decisions.' },
+    { id: 'public',   name: 'Government, county or public body', phrase: 'a public body', c: 'members of the public', base: ['private', 'admin', 'training', 'reception'], never: "Deciding anyone's rights, benefits or penalties." },
+    { id: 'ngo',      name: 'NGO or development organisation', phrase: 'an NGO or development organisation', c: 'partners and communities', base: ['admin', 'training', 'social', 'private'], never: 'Deciding who receives aid or support.' },
+    { id: 'other',    name: 'Another kind of organisation', phrase: 'another kind of organisation', c: 'customers', base: ['reception', 'admin', 'social', 'leads'], never: 'Any decision that affects a person without a human check.' },
   ];
 
   const GOALS = [
@@ -38,7 +44,7 @@
     { id: 'content',   name: 'run social media and adverts', mods: ['social', 'studio'] },
     { id: 'admin',     name: 'cut admin and get paid', mods: ['admin', 'money'] },
     { id: 'private',   name: 'use AI on private records', mods: ['private', 'training'] },
-    { id: 'team',      name: 'get my team using AI well', mods: ['training', 'learning'] },
+    { id: 'team',      name: 'get our team using AI well', mods: ['training', 'learning'] },
   ];
 
   function recommend(sectorId, goalId) {
