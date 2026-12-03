@@ -32,6 +32,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObse
   document.documentElement.classList.add('motion');
 }
 
+// Welcome videos: only on wider screens, without data saver and without reduced motion.
+// Each plays once while on screen and rests on its last frame; everyone else keeps the still picture.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData && matchMedia('(min-width: 768px)').matches && 'IntersectionObserver' in window) {
+  document.querySelectorAll('[data-video]').forEach(figure => {
+    const video = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return video.pause();
+      if (!video.isConnected) { video.poster = figure.querySelector('img').currentSrc; video.src = figure.dataset.video; figure.append(video); }
+      if (!video.ended) video.play().catch(() => video.remove()); // autoplay refused: the picture stays
+    }, { threshold: 0.35 }).observe(figure);
+  });
+}
+
 // "Which AI fits my business" (find.html) and the sample form it fills in (contact.html)
 if (window.SVECTIM) {
   const { SECTORS, GOALS, recommend } = window.SVECTIM;
